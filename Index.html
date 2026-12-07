@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year's Countdown Clock</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #243b66, #101827 65%, #090e18);
+    }
+    main {
+      width: min(850px, 100%);
+      text-align: center;
+      padding: 42px 24px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 24px;
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+    .eyebrow {
+      color: #f6c96b;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: .8rem;
+      font-weight: bold;
+    }
+    h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 14px 0 8px; }
+    .subtitle { color: #cbd5e1; margin: 0 0 34px; }
+    .clock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .unit {
+      padding: 22px 10px;
+      border-radius: 16px;
+      background: rgba(7, 15, 30, .72);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .number {
+      display: block;
+      font-size: clamp(2rem, 7vw, 4.2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+    .label {
+      display: block;
+      margin-top: 8px;
+      color: #f6c96b;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .78rem;
+    }
+    #message { min-height: 28px; margin: 26px 0 0; color: #dbeafe; }
+    footer { margin-top: 26px; color: #94a3b8; font-size: .8rem; }
+    @media (max-width: 560px) {
+      main { padding: 32px 16px; }
+      .clock { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Celebrate the new year</div>
+    <h1>New Year's Countdown</h1>
+    <p class="subtitle">Counting down to January 1, 2027</p>
+
+    <section class="clock" aria-label="Countdown clock">
+      <div class="unit"><span class="number" id="days">0</span><span class="label">Days</span></div>
+      <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+      <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+    </section>
+
+    <p id="message" aria-live="polite">Time left until the celebration!</p>
+    <footer>Created with HTML, CSS, and JavaScript</footer>
+  </main>
+
+  <script>
+    // Set the date and time of the New Year's celebration.
+    var newYear = new Date("January 1, 2027 00:00:00");
+
+    // Update the countdown clock.
+    function runClock() {
+      var currentDay = new Date();
+      var timeLeft = newYear - currentDay;
+
+      if (timeLeft <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("message").textContent = "Happy New Year!";
+        return;
+      }
+
+      var secondsLeft = Math.floor(timeLeft / 1000);
+      var daysLeft = Math.floor(secondsLeft / (60 * 60 * 24));
+      var hoursLeft = Math.floor((secondsLeft % (60 * 60 * 24)) / (60 * 60));
+      var minutesLeft = Math.floor((secondsLeft % (60 * 60)) / 60);
+      var secsLeft = secondsLeft % 60;
+
+      document.getElementById("days").textContent = daysLeft;
+      document.getElementById("hours").textContent = String(hoursLeft).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutesLeft).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(secsLeft).padStart(2, "0");
+      document.getElementById("message").textContent = "Time left until the celebration!";
+    }
+
+    runClock();
+    // Run the function again every second.
+    setInterval(runClock, 1000);
+  </script>
+</body>
+</html>
